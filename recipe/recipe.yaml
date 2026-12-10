@@ -66,11 +66,15 @@ tests:
       run:
         - conda =${{ conda_version }}
         - conda-build
+        - if: linux
+          then: pyelftools
         - pytest
         - menuinst =${{ menuinst_lower_bound }}
         - ruamel.yaml
     script:
-      - pytest -vv -k "not test_uninstallation"
+      - if: linux
+        then: CONDA_STDLIB_VERSION=${{ c_stdlib_version }} pytest -vv -k "not test_uninstallation"
+        else: pytest -vv -k "not test_uninstallation"
   - package_contents:
       strict: true
       files:
